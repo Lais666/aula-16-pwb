@@ -1,0 +1,64 @@
+/* Componentes comuns das aulas de PWB (quiz, botões, cards, quiz final) */
+:root { --teal:#0A8A94; --ambar:#C26A00; }
+.slide img { display:block }
+.bg-img { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+.veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+.sub { font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+.fallback { background:linear-gradient(135deg,var(--acento2),var(--papel2)); }
+.btn { all:unset; cursor:pointer; padding:20px 34px; border-radius:16px; background:var(--acento); color:#fff; font:800 26px var(--txt); box-shadow:0 14px 30px -16px var(--acento); transition:transform .2s var(--mola) }
+.btn:hover { transform:translateY(-3px) scale(1.03) }
+.btn.sec { background:var(--tinta); box-shadow:none }
+.item { display:flex; gap:18px; align-items:center; background:var(--branco); border-radius:18px; padding:18px 22px; box-shadow:var(--sombra); }
+.item .bola { flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; font-size:30px; }
+.item > div > b { display:block; font:800 26px var(--txt) }
+.item span { font:500 21px/1.3 var(--txt); color:var(--cinza) }
+.item code, .mono { font:700 22px var(--mono); background:var(--papel2); padding:2px 8px; border-radius:6px }
+
+.quiz { display:grid; gap:16px; }
+.op { all:unset; box-sizing:border-box; cursor:pointer; background:var(--branco); border:3px solid var(--linha); border-radius:18px; padding:22px 26px; font:700 28px/1.25 var(--txt); color:var(--tinta); display:flex; gap:16px; align-items:center; transition:transform .25s var(--mola), border-color .2s, background .2s; box-shadow:0 10px 24px -18px rgba(0,0,0,.4); }
+.op:hover { transform:translateY(-4px); border-color:var(--tinta) }
+.op .l { flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:var(--papel2); font:800 22px var(--mono); }
+.op code { font:700 26px var(--mono) }
+.op.certo { background:#E3F5EA; border-color:var(--ok); animation:boing .5s var(--mola) }
+.op.certo .l { background:var(--ok); color:#fff }
+.op.errado { background:#FDECEC; border-color:var(--acento); animation:treme .45s }
+.op.errado .l { background:var(--acento); color:#fff }
+.quiz.resolvido .op:not(.certo) { opacity:.45 }
+@keyframes boing { 40% { transform:scale(1.06) } }
+@keyframes treme { 20%,60% { transform:translateX(-10px) } 40%,80% { transform:translateX(10px) } }
+.explica { opacity:0; transform:translateY(16px); transition:.5s var(--ease); background:var(--tinta); color:#fff; border-radius:18px; padding:22px 28px; font:500 26px/1.4 var(--txt); }
+.explica b { color:#FFB4B7 }
+.explica.ve { opacity:1; transform:none }
+.qtag { font:800 22px/1 var(--mono); letter-spacing:.2em; color:var(--acento); }
+.qpergunta { font:400 66px/1.05 var(--tit); text-transform:uppercase; color:var(--tinta); }
+.confete { position:fixed; width:12px; height:18px; z-index:999; pointer-events:none; }
+.quizslide .qtag { left:96px; top:110px }
+.quizslide .qpergunta { left:96px; top:150px; width:1400px }
+.quizslide .quiz { left:96px; top:390px; width:860px }
+.quizslide .explica { left:1010px; top:390px; width:494px }
+
+#capa .bg-img { animation: kb 18s ease-in-out infinite alternate; }
+@keyframes kb { to { transform: scale(1.08) translate(-20px,-10px); } }
+#capa .olho { left:96px; top:250px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+#capa h1 { left:88px; top:300px; font-size:150px; }
+#capa h1 span { display:block }
+#capa .sub { left:96px; top:640px; width:640px; }
+#capa .term { left:96px; top:790px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+#impacto { background:var(--tinta) }
+#impacto .mega { left:96px; top:230px; width:1408px; color:#fff; font-size:130px; line-height:1 }
+#impacto .sub { left:96px; top:700px; color:#C9CCC5 }
+
+#final .qtag { left:96px; top:110px }
+#final .barra-prog { left:96px; top:150px; width:1408px; height:12px; background:var(--papel2); border-radius:6px; overflow:hidden }
+#final .barra-prog i { display:block; height:100%; width:0; background:var(--acento); transition:width .6s var(--ease) }
+#final .qpergunta { left:96px; top:200px; width:1408px; font-size:62px }
+#final .quiz { left:96px; top:420px; width:1408px; grid-template-columns:1fr 1fr }
+#final .rodape { left:96px; top:800px; width:1408px; display:flex; justify-content:space-between; align-items:center }
+#final .pts { font:400 48px var(--tit); }
+#final .pts b { color:var(--acento) }
+#final .resultado { left:96px; top:260px; width:1408px; text-align:center; display:none }
+#final .resultado .mega { position:static; font-size:180px }
+#final .resultado p { font:600 36px var(--txt) }
+#fim .mega { left:96px; top:260px; font-size:150px }
+#fim .sub { left:96px; top:620px; width:1100px }

@@ -1,0 +1,42 @@
+/* ===== Aulas CRUD (05–08): editor que digita + site simulado ===== */
+.dg .ed { left:96px; top:250px; width:1010px; height:600px; background:#1E1F22; border-radius:20px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
+.dg .aba { flex:none; display:flex; align-items:center; gap:10px; padding:12px 20px; background:#2B2D31; color:#C9CCC5; font:700 18px var(--mono) }
+.dg .aba i { width:12px; height:12px; border-radius:50%; background:#FF5F57; display:inline-block; box-shadow:20px 0 0 #FEBC2E, 40px 0 0 #28C840; margin-right:50px }
+.dg .src { flex:1; margin:0; padding:18px 24px; overflow:auto; scroll-behavior:smooth; color:#E8E8E8; font:500 19px/1.55 var(--mono); white-space:pre }
+.dg .src .velho { opacity:.45 }
+.dg .src .novo { background:rgba(215,20,29,.22); border-radius:6px }
+.cur { display:inline-block; width:10px; height:1.1em; vertical-align:-3px; background:#FF8A8F; animation:pisca 1s steps(2) infinite }
+@keyframes pisca { 50% { opacity:0 } }
+.src .k { color:#FF8A8F } .src .s { color:#9FE3A8 } .src .f { color:#8FD3FF } .src .n { color:#FFC978 } .src .c { color:#7d8188; font-style:italic } .src .t { color:#FFB4B7 } .src .j { color:#E5B8FF }
+.dg .exp { left:1134px; top:250px; width:370px; min-height:370px; background:var(--branco); border-radius:22px; padding:26px; box-sizing:border-box; box-shadow:var(--sombra) }
+.dg .exp h3 { font:400 38px/1.05 var(--tit); text-transform:uppercase; margin:8px 0 12px; color:var(--acento) }
+.dg .exp p { font:500 23px/1.45 var(--txt); margin:0 }
+.dg .exp code { font:700 20px var(--mono); background:var(--papel2); padding:1px 6px; border-radius:6px }
+.dg .nav { left:1134px; top:660px; width:370px; display:flex; gap:10px; flex-wrap:wrap }
+.dg .nav .btn { padding:14px 18px; font-size:20px }
+.dg .barra { left:1134px; top:640px; width:370px; height:8px; background:var(--linha); border-radius:4px; overflow:hidden }
+.dg .barra b { display:block; height:100%; width:0; background:var(--acento); transition:width .4s var(--ease) }
+
+/* navegador simulado */
+.nav2 { position:absolute; background:#fff; border-radius:20px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
+.barraNav { flex:none; display:flex; align-items:center; gap:10px; padding:10px 14px; background:#E8E8E4 }
+.barraNav .url { flex:1; background:#fff; border-radius:20px; padding:8px 16px; font:600 18px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.barraNav .btn { padding:8px 16px; font-size:18px }
+.pg { flex:1; overflow:auto }
+
+/* o site = styles.css das aulas */
+.site { font-family: Arial, sans-serif; background:#f4f4f4; color:#333; min-height:100%; font-size:17px }
+.site header { background:#2c3e50; color:#fff; padding:12px; text-align:center } .site header h1 { margin:0 0 4px; font-size:26px }
+.site nav a { color:#fff; margin:0 10px; text-decoration:none; font-weight:bold; cursor:pointer } .site nav a:hover { text-decoration:underline }
+.site main { padding:10px 22px } .site h2 { color:#2c3e50; margin:6px 0 10px; font-size:22px }
+.site table { width:100%; border-collapse:collapse; background:#fff; font-size:16px }
+.site th, .site td { padding:8px; border-bottom:1px solid #ddd; text-align:left }
+.site th { background:#2c3e50; color:#fff } .site tr:hover td { background:#f1f1f1 }
+.site .flash { padding:10px; margin:8px 0; border-radius:5px } .site .flash.success { background:#d4edda; color:#155724 } .site .flash.error { background:#f8d7da; color:#721c24 }
+.site form { background:#fff; padding:16px; border-radius:8px; max-width:460px }
+.site label { display:block; margin-top:8px; font-weight:bold }
+.site input { width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:5px; font-size:16px; box-sizing:border-box }
+.site button { margin-top:12px; padding:9px 18px; background:#2c3e50; color:#fff; border:none; border-radius:5px; font-size:16px; cursor:pointer }
+.site form a { margin-left:10px; color:#2c3e50; cursor:pointer }
+.site tr.nv td { animation:entraNv 1.4s }
+@keyframes entraNv { from { background:#FFE7A8 } }

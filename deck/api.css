@@ -1,0 +1,24 @@
+/* Simulador Postman (aulas 09–12) */
+.pm { position:absolute; left:96px; top:255px; width:900px; height:600px; background:#fff; border-radius:20px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column; font-family:var(--txt) }
+.pm-top { display:flex; gap:10px; padding:16px; background:#F6F6F3; border-bottom:1px solid var(--linha) }
+.pm-m { font:800 20px var(--mono); padding:10px 12px; border-radius:10px; border:2px solid var(--linha); background:#fff; color:var(--c, #333) }
+.pm-m.m-get { --c:#128A4A } .pm-m.m-post { --c:#C26A00 } .pm-m.m-put { --c:#2F6FB5 } .pm-m.m-delete { --c:#D7141D }
+.pm-url { flex:1; font:700 22px var(--mono); padding:10px 14px; border-radius:10px; border:2px solid var(--linha); outline:none; min-width:0 }
+.pm-url:focus { border-color:var(--acento) }
+.pm-go { all:unset; cursor:pointer; background:#2F6FB5; color:#fff; font:800 20px var(--txt); padding:10px 26px; border-radius:10px }
+.pm-go:hover { filter:brightness(1.1) }
+.pm-meio { flex:1; display:grid; grid-template-columns:1fr 1fr; min-height:0 }
+.pm-body, .pm-res { display:flex; flex-direction:column; padding:14px 16px; min-height:0 }
+.pm-body { border-right:1px solid var(--linha) } .pm-body.off { opacity:.4 }
+.pm-lbl { font:800 15px var(--mono); color:var(--tinta2); text-transform:uppercase; margin-bottom:8px; display:flex; gap:10px; align-items:center }
+.pm-ta { flex:1; resize:none; font:600 18px/1.5 var(--mono); border:2px solid var(--linha); border-radius:12px; padding:12px; outline:none; background:#FBFBF9 }
+.pm-ta:focus { border-color:var(--acento) }
+.pm-st { font:800 15px var(--mono); padding:3px 10px; border-radius:8px; text-transform:none } .pm-st.ok { background:#d4edda; color:#155724 } .pm-st.er { background:#f8d7da; color:#721c24 }
+.pm-out { flex:1; margin:0; background:#1E1F22; color:#9FE3A8; border-radius:12px; padding:12px; font:600 15px/1.45 var(--mono); white-space:pre-wrap; overflow:auto }
+.pm-banco { position:absolute; left:1030px; top:255px; width:474px; height:600px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:18px; box-sizing:border-box; box-shadow:var(--sombra); overflow:hidden }
+.pm-banco .pm-lbl { color:#C9CCC5 }
+.pm-banco table { width:100%; border-collapse:collapse; font:600 14px var(--txt) }
+.pm-banco th { text-align:left; font:800 12px var(--mono); color:#8FD3FF; padding:6px 4px; border-bottom:1px solid #444 }
+.pm-banco td { padding:7px 4px; border-bottom:1px solid #333; transition:.4s }
+.pm-banco tr.nv td { background:rgba(159,227,168,.25) } .pm-banco tr.sai td { background:rgba(255,138,143,.35); opacity:.4 }
+.pm-sql { margin-top:16px; font:600 14px/1.5 var(--mono); color:#FFC978 } .pm-sql div { margin-bottom:6px }

@@ -1,0 +1,20 @@
+/* ===== Aulas de segurança (14–16) ===== */
+.t1 { color:#FF6B6B } .t2 { color:#C792EA } .t3 { color:#4FD1C5 }
+.pm2 { position:absolute; left:96px; top:265px; width:1408px; display:grid; grid-template-columns:640px 1fr; gap:24px }
+.pm2-l { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:20px; display:flex; flex-direction:column; gap:8px }
+.pm2-lin { display:flex; gap:8px }
+.pm2-m, .pm2-u, .pm2-h { font:700 20px var(--mono); border:2px solid var(--linha); border-radius:10px; padding:8px 10px; outline:none; background:#fff }
+.pm2-m { color:#C26A00 } .pm2-u { flex:1; min-width:0 } .pm2-h { font-size:15px }
+.pm2-lab { font:800 14px var(--mono); color:var(--tinta2); text-transform:uppercase; letter-spacing:.06em; margin-top:4px }
+.pm2-b { font:600 17px/1.45 var(--mono); border:2px solid var(--linha); border-radius:10px; padding:8px 10px; height:120px; resize:none; outline:none }
+.pm2-jar { font:600 14px/1.4 var(--mono); background:#FFF8EC; border:2px dashed #E8C88A; border-radius:10px; padding:8px 10px; word-break:break-all; max-height:96px; overflow:hidden }
+.pm2-jar small { font:700 13px var(--txt); color:#128A4A }
+.pm2-at { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px }
+.pm2-at .btn { font-size:16px; padding:8px 12px }
+.pm2-r { background:#1E1F22; border-radius:22px; padding:20px 24px; color:#E8E8E8; display:flex; flex-direction:column; min-height:560px; box-sizing:border-box }
+.pm2-st { font:800 30px var(--mono); color:#999 } .pm2-st.s2 { color:#7EE2A0 } .pm2-st.s4 { color:#FF8A8F }
+.pm2-o { flex:1; margin:12px 0 0; font:600 17px/1.5 var(--mono); white-space:pre-wrap; word-break:break-all; max-height:440px; overflow:auto }
+.pm2-o .hd { color:#FFC978 } .pm2-o .g { color:#9FE3A8 }
+.pm2-rel { font:600 15px var(--mono); color:#999; border-top:1px solid #333; padding-top:10px }
+.pm2-rel b { color:#FFC978 }
+.tok { word-break:break-all }

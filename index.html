@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 16 — Cookies HttpOnly + projeto final | Programação Web Back-end</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/comum.css?v=1">
+<link rel="stylesheet" href="deck/crud.css?v=1">
+<link rel="stylesheet" href="deck/api.css?v=1">
+<link rel="stylesheet" href="deck/seg.css?v=1">
+<style>
+  #fluxo .nos { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(var(--n),1fr); gap:14px }
+  .no { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:16px 12px; text-align:center; min-height:190px; box-sizing:border-box; transition:.35s var(--mola); opacity:.35 }
+  .no .em { font-size:46px } .no b { display:block; font:800 20px/1.25 var(--txt); margin:8px 0 6px } .no code { font:700 16px var(--mono); color:var(--acento) }
+  .no.vi { opacity:1 } .no.at { opacity:1; transform:translateY(-12px) scale(1.05); outline:4px solid var(--acento) }
+  #fluxo .trilho { left:96px; top:490px; width:1408px; height:10px; background:var(--linha); border-radius:5px }
+  #fluxo .trilho b { position:absolute; left:0; top:0; height:100%; width:0; background:var(--acento); border-radius:5px; transition:width .5s var(--ease) }
+  #fluxo .ex { left:96px; top:540px; width:1408px; min-height:150px; background:var(--tinta); color:#fff; border-radius:22px; padding:24px 32px; box-sizing:border-box; font:500 28px/1.45 var(--txt) }
+  #fluxo .ex b { color:#FFC978 } #fluxo .ex code { font:700 24px var(--mono); color:#9FE3A8 }
+  #fluxo .bt { left:96px; top:730px; display:flex; gap:12px }
+  #comp .cx2 { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:24px }
+  .fb { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:24px; box-sizing:border-box }
+  .fb h3 { font:400 40px/1 var(--tit); margin:0 0 8px; color:var(--c) } .fb p { font:500 22px/1.4 var(--txt); margin:0 0 12px }
+  .fb pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:14px; padding:16px; font:600 17px/1.5 var(--mono); white-space:pre-wrap; min-height:300px }
+  #comp .bt { left:96px; top:790px }
+  #pratica .passos { left:96px; top:280px; width:840px; display:grid; gap:12px }
+  #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
+  #pratica .foto { left:980px; top:280px; width:524px; height:393px }
+  /* JSON vivo */
+  #vivo .ta { left:96px; top:280px; width:640px; height:420px; font:600 24px/1.5 var(--mono); border:3px solid var(--linha); border-radius:20px; padding:20px; box-sizing:border-box; resize:none; outline:none; background:#fff; box-shadow:var(--sombra) }
+  #vivo .ta.ruim { border-color:var(--acento) }
+  #vivo .out { left:780px; top:280px; width:724px; min-height:420px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:22px; box-sizing:border-box; font:600 22px/1.6 var(--mono); white-space:pre-wrap }
+  #vivo .out .g { color:#9FE3A8 } #vivo .out .r { color:#FF8A8F } #vivo .out .y { color:#FFC978 }
+  #vivo .bts { left:96px; top:730px; display:flex; gap:12px }
+  /* Status */
+  #status .cena { left:96px; top:290px; width:1408px; min-height:150px; background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:26px 32px; box-sizing:border-box; font:600 32px/1.4 var(--txt) }
+  #status .cena small { display:block; font:700 18px var(--mono); color:var(--tinta2); margin-bottom:8px }
+  #status .ops { left:96px; top:480px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px }
+  #status .ops button { all:unset; cursor:pointer; text-align:center; padding:22px 0; border-radius:18px; font:800 34px var(--mono); background:var(--branco); box-shadow:var(--sombra); border:4px solid transparent; transition:.2s var(--mola) }
+  #status .ops button small { display:block; font:700 17px var(--txt); color:var(--tinta2) }
+  #status .ops button:hover { transform:translateY(-4px) } #status .ops button.x { border-color:var(--acento); opacity:.5 } #status .ops button.ok { border-color:#128A4A; background:#E3F5EA }
+  #status .fb2 { left:96px; top:640px; width:1408px; font:600 28px/1.4 var(--txt) }
+  /* PUT montador */
+  #monta .esc { left:96px; top:280px; display:flex; gap:12px }
+  #monta .esc .btn.on { outline:4px solid var(--tinta); outline-offset:3px }
+  #monta .campos { left:96px; top:380px; width:600px; display:grid; gap:12px; background:var(--branco); border-radius:20px; padding:22px; box-sizing:border-box; box-shadow:var(--sombra) }
+  #monta .campos label { font:700 18px var(--txt) } #monta .campos input { font:600 22px var(--txt); padding:8px 12px; border:2px solid var(--linha); border-radius:10px; outline:none }
+  #monta .req { left:740px; top:280px; width:764px; min-height:480px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:24px; box-sizing:border-box; font:600 22px/1.6 var(--mono); white-space:pre-wrap }
+  #monta .req .m { color:#8FD3FF; font-weight:800 } #monta .req .u { background:#FFC978; color:#1E1F22; border-radius:6px; padding:0 6px } #monta .req .g { color:#9FE3A8 }
+  #crudok .grade4 { left:96px; top:300px; width:1408px }
+  #crudok .card code { font:800 22px var(--mono); color:var(--acento) }
+
+  #bat .lad { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:24px }
+  #bat .lad > div { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:22px; box-sizing:border-box; min-height:440px; border-top:10px solid var(--c); position:relative; overflow:hidden }
+  #bat h3 { font:400 40px/1 var(--tit); margin:0 0 10px; color:var(--c) }
+  #bat pre { margin:0 0 12px; background:#1E1F22; color:#E8E8E8; border-radius:14px; padding:14px; font:600 17px/1.5 var(--mono); white-space:pre-wrap; word-break:break-all }
+  #bat .rs { font:700 24px/1.4 var(--txt); min-height:110px }
+  #bat .rs .r { color:#D7141D } #bat .rs .g { color:#128A4A }
+  #bat .bug { position:absolute; font-size:64px; right:20px; bottom:16px; transition:transform 1s var(--mola) }
+  #bat .bt { left:96px; top:740px; display:flex; gap:12px }
+  #esq .tgs { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px }
+  #esq .tgs button { all:unset; cursor:pointer; background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:20px; text-align:center; border:4px solid transparent; opacity:.6; transition:.25s var(--mola) }
+  #esq .tgs button.on { border-color:#128A4A; opacity:1; transform:translateY(-6px) }
+  #esq .tgs .em { font-size:58px } #esq .tgs b { display:block; font:800 28px var(--mono); margin:6px 0 } #esq .tgs span { font:600 20px/1.35 var(--txt); color:var(--tinta2) }
+  #esq .hdr { left:96px; top:530px; width:1408px; background:#1E1F22; color:#FFC978; border-radius:16px; padding:16px 22px; font:700 21px var(--mono); box-sizing:border-box }
+  #esq .atq { left:96px; top:610px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px }
+  #esq .atq div { font:600 22px/1.35 var(--txt); background:var(--branco); border-radius:16px; padding:14px 18px; box-shadow:var(--sombra) }
+  #esq .atq b { font-size:30px; float:right }
+  /* projeto */
+  #projeto .lista2 { left:96px; top:270px; width:960px; display:grid; gap:10px }
+  .chk { display:flex; gap:16px; align-items:center; background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:14px 20px; cursor:pointer; font:600 22px/1.3 var(--txt); transition:.2s }
+  .chk .cx { width:34px; height:34px; flex:none; border:3px solid var(--tinta); border-radius:8px; display:grid; place-items:center; font:800 22px var(--txt) }
+  .chk.on { background:#E3F5EA } .chk.on .cx { background:#128A4A; border-color:#128A4A; color:#fff }
+  .chk small { display:block; font:500 17px var(--txt); color:var(--tinta2) }
+  #projeto .placar { left:1100px; top:270px; width:404px; background:var(--tinta); color:#fff; border-radius:22px; padding:28px; box-sizing:border-box; text-align:center }
+  #projeto .placar b { display:block; font:400 120px/1 var(--tit); color:#FFC978 } #projeto .placar .bar { height:14px; background:#444; border-radius:7px; margin:16px 0; overflow:hidden } #projeto .placar .bar i { display:block; height:100%; width:0; background:#9FE3A8; transition:width .4s }
+</style>
+</head>
+<body data-titulo="Programação Web Back-end · Aula 16" data-tema="papel">
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bg-img" src="img/capa.jpg" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 16 · SEGURANÇA DA API</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>ONDE GUARDAR</span><span class="en destaque" style="--d:380">O TOKEN?</span></h1>
+    <p class="sub en" style="--d:600">A batalha: <b>LocalStorage × Cookie HttpOnly</b>. 🍪🔐</p>
+    <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
+  </section>
+  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 15?">
+    <span class="qtag en">// LEMBRA DA AULA 15?</span>
+    <div class="qpergunta en" style="--d:100">Mexeram na carga do token.<br>O que a API <span class="destaque">responde</span>?</div>
+    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#revisaoE"><button class="op"><span class="l">A</span>200 OK</button><button class="op"><span class="l">B</span>401 Token inválido</button><button class="op"><span class="l">C</span>201 Created</button></div>
+    <div class="explica" id="revisaoE">Isso! A assinatura quebra. Mas e se o ladrão roubar o token <b>inteiro</b>? 😈</div>
+  </section>
+  <section class="slide" id="roteiro" data-nome="Roteiro">
+    <header class="cab"><span class="cod">// 03 · roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
+    <div class="grade4" style="left:96px;top:320px;width:1408px"><div class="card canto pop" style="--d:100"><div class="icw" data-ic="dinheiro"></div><h3>O token</h3><p>É o seu dinheiro.</p></div><div class="card canto pop" style="--d:250"><div class="icw" data-ic="x"></div><h3>XSS</h3><p>O ladrão invisível.</p></div><div class="card canto pop" style="--d:400"><div class="icw" data-ic="selo"></div><h3>HttpOnly</h3><p>O cofre.</p></div><div class="card canto pop" style="--d:550"><div class="icw" data-ic="foguete"></div><h3>Projeto final</h3><p>E publicar!</p></div></div>
+    <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">😈 ataque XSS ao vivo · 🛡️ monte o esquadrão · 📮 Postman com cookie · 🎓 projeto final</div>
+  </section>
+  <section class="slide liso" id="dinheiro" data-nome="Impacto" data-sem-hud>
+    <h1 class="mega"><span class="en">O token é o seu</span><br><span class="en destaque" style="--d:200">dinheiro 💰</span></h1>
+    <p class="sub en" style="--d:700">Quem tem o token <b>tem a sua identidade</b>. Onde você guardaria uma nota de R$ 100?</p>
+  </section>
+  <section class="slide" id="bat" data-nome="A batalha">
+    <header class="cab"><span class="cod">// 05 · localStorage × cookie HttpOnly</span><h2 class="tit enx">A batalha: onde guardar o token?</h2></header>
+    <div class="lad">
+      <div style="--c:#C26A00"><h3>🪑 LocalStorage · a mesa da sala</h3><pre>// o front guarda o token
+localStorage.setItem('meu_token', token);</pre><div class="rs" id="bL">Fácil de usar. O dinheiro fica <b>em cima da mesa</b>.</div><div class="bug" id="bgL"></div></div>
+      <div style="--c:#2F6FB5"><h3>🔐 Cookie HttpOnly · o cofre</h3><pre># a API guarda o token
+resp.set_cookie('access_token', token,
+                httponly=True)</pre><div class="rs" id="bR">O navegador guarda e manda sozinho. O JavaScript <b>não enxerga</b>.</div><div class="bug" id="bgR"></div></div>
+    </div>
+    <div class="bt" data-sem-clique><button class="btn" id="bX">😈 rodar o script do hacker (XSS)</button><button class="btn sec" id="bZ">↺ de novo</button></div>
+  </section>
+  <section class="slide" id="esq" data-nome="O esquadrão">
+    <header class="cab"><span class="cod">// 06 · as flags do cookie</span><h2 class="tit enx">O esquadrão de segurança</h2></header>
+    <div class="tgs" data-sem-clique>
+      <button data-f="0"><div class="em">🔐</div><b>HttpOnly</b><span>O cofre: o JavaScript não lê o cookie.</span></button>
+      <button data-f="1"><div class="em">🚚</div><b>Secure</b><span>O carro-forte: só viaja por HTTPS.</span></button>
+      <button data-f="2"><div class="em">🏠</div><b>SameSite</b><span>Fica em casa: não vai junto em pedidos de outros sites.</span></button>
+    </div>
+    <pre class="hdr" id="eH"></pre>
+    <div class="atq"><div>😈 XSS lê o token? <b id="e0"></b></div><div>📡 Espião na rede Wi-Fi vê o token? <b id="e1"></b></div><div>🎣 Outro site usa o seu cookie? <b id="e2"></b></div></div>
+  </section>
+  <section class="slide dg" id="cod" data-nome="view.py · login com cookie" data-ed="🛣️ view.py · login">
+    <header class="cab"><span class="cod">// 07 · como criar o cofre</span><h2 class="tit enx">O login guarda o token no cofre</h2></header>
+  </section>
+  <section class="slide dg" id="cod2" data-nome="view.py · ler o cookie" data-ed="🛣️ view.py · cookie">
+    <header class="cab"><span class="cod">// 08 · lendo o cofre</span><h2 class="tit enx">A rota protegida lê o cookie</h2></header>
+  </section>
+  <section class="slide" id="comp" data-nome="cookie + CORS">
+    <header class="cab"><span class="cod">// 09 · cookie + CORS</span><h2 class="tit enx">Cookie entre origens: os 2 lados</h2></header>
+    <div class="cx2" data-sem-clique>
+      <div class="fb" style="--c:#2F6FB5"><h3>🚀 main.py (back)</h3><p>O CORS precisa <b>aceitar cookies</b>.</p><pre id="cA"></pre></div>
+      <div class="fb" style="--c:#D7141D"><h3>🌐 index.html (front)</h3><p>O fetch precisa <b>mandar os cookies</b>.</p><pre id="cB"></pre></div>
+    </div>
+    <div class="bt" data-sem-clique><button class="btn" id="cGo">▶ ver o que muda</button></div>
+  </section>
+  <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
+    <h1 class="mega"><span class="en">LocalStorage =</span> <span class="en destaque" style="--d:200">mesa</span><br><span class="en" style="--d:400">HttpOnly =</span> <span class="en destaque" style="--d:600">cofre</span></h1>
+    <p class="sub en" style="--d:700">Risco de XSS: <b>alto</b> na mesa, <b>baixo</b> no cofre. Proteja seus usuários! 🛡️</p>
+  </section>
+  <section class="slide" id="pm" data-nome="Postman com cookie">
+    <header class="cab"><span class="cod">// 11 · testando o cofre</span><h2 class="tit enx">Login com cookie HttpOnly</h2></header>
+  </section>
+  <section class="slide quizslide" id="quiz2" data-nome="Quiz">
+    <span class="qtag en">// QUIZ</span>
+    <div class="qpergunta en" style="--d:100">Um script de <span class="destaque">XSS</span> roda no site.<br>O que ele consegue ler?</div>
+    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#quiz2E"><button class="op"><span class="l">A</span>O cookie HttpOnly</button><button class="op"><span class="l">B</span>O token no localStorage</button><button class="op"><span class="l">C</span>A SECRET_KEY da API</button></div>
+    <div class="explica" id="quiz2E">Isso! O localStorage é a <b>mesa da sala</b>. O cookie HttpOnly fica no <b>cofre</b>. 🔐</div>
+  </section>
+  <section class="slide" id="projeto" data-nome="Projeto final">
+    <header class="cab"><span class="cod">// projeto final</span><h2 class="tit enx">Checklist da sua biblioteca</h2></header>
+    <div class="lista2" data-sem-clique>
+      <div class="chk"><div class="cx"></div><div>Banco Firebird com a tabela LIVROS<small>ID_LIVRO, TITULO, AUTOR, ANO_PUBLICACAO (aula 5)</small></div></div>
+      <div class="chk"><div class="cx"></div><div>Site: listar, cadastrar, editar e excluir<small>templates + styles.css + flash (aulas 5 a 8)</small></div></div>
+      <div class="chk"><div class="cx"></div><div>API: GET, POST, PUT e DELETE em JSON<small>só jsonify, com 200 / 201 / 400 / 404 (aulas 9 a 16)</small></div></div>
+      <div class="chk"><div class="cx"></div><div>Organizado em MVC<small>config.py · main.py · models.py · view.py (aula 10)</small></div></div>
+      <div class="chk"><div class="cx"></div><div>Testado no Postman<small>uma coleção "Biblioteca" com os 4 pedidos</small></div></div>
+      <div class="chk"><div class="cx"></div><div>Publicado no GitHub<small>git init · add · commit · push</small></div></div>
+    </div>
+    <div class="placar"><div>seu projeto</div><b id="pN">0/6</b><div class="bar"><i id="pB"></i></div><div id="pM">Clique em cada item que você já fez.</div></div>
+  </section>
+
+  <section class="slide dg" id="git" data-nome="Publicar no GitHub" data-ed="💻 terminal">
+    <header class="cab"><span class="cod">// publicando</span><h2 class="tit enx">Seu código no GitHub</h2></header>
+  </section>
+
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
+    <div class="passos">
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>Login</b><span>No <code>POST /login</code>, troque o <code>return jsonify({'token': …})</code> por <code>make_response</code> + <code>set_cookie</code>.</span></div></div>
+      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Rota</b><span>No <code>POST /livros</code>, leia <code>request.cookies.get('access_token')</code>.</span></div></div>
+      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Postman</b><span>Faça o login e abra a aba <b>Cookies</b>: o <code>access_token</code> está lá com <b>HttpOnly</b>?</span></div></div>
+      <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Logout</b><span>Crie o <code>POST /logout</code> com <code>delete_cookie</code>. Depois dele, o POST dá <b>401</b>?</span></div></div>
+      <div class="item" data-s="5"><div class="bola" style="background:#E3F5EA">⭐</div><div><b>Desafio</b><span>No front (aula 14), faça o login com <code>credentials: 'include'</code> e ajuste o CORS.</span></div></div>
+    </div>
+    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/extra.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
+  </section>
+  <section class="slide" id="final" data-nome="Quiz final">
+    <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
+    <div class="barra-prog"><i id="fBar"></i></div>
+    <div class="qpergunta" id="fP"></div>
+    <div class="quiz" id="fQ" data-sem-clique></div>
+    <div class="rodape" data-sem-clique><div class="pts">Pontos: <b id="fPts">0</b></div><button class="btn sec" id="fProx" style="visibility:hidden">Próxima →</button></div>
+    <div class="resultado" id="fRes"><div class="mega destaque" id="fNota">5/5</div><p id="fMsg"></p><button class="btn" id="fDe" data-sem-clique>↺ Jogar de novo</button></div>
+  </section>
+  <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Você fez uma biblioteca</span><br><span class="en destaque" style="--d:200" data-digita="de verdade! 🎓" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:900">Site + API + banco Firebird + MVC + CORS + JWT + cookies. Parabéns, turma! 👏</p>
+  </section>
+
+</div>
+<script src="deck/crud.js?v=1"></script>
+<script src="deck/api.js?v=1"></script>
+<script src="deck/apicod.js?v=1"></script>
+<script src="deck/seg.js?v=1"></script>
+<script>document.querySelectorAll("[data-ed]").forEach(s => s.insertAdjacentHTML("beforeend", editor(s.dataset.ed)));</script>
+<script src="deck/deck.js?v=2"></script>
+<script src="deck/comum.js?v=1"></script>
+<script>
+
+  (() => {
+    const zera = () => { $("bL").innerHTML = "Fácil de usar. O dinheiro fica <b>em cima da mesa</b>."; $("bR").innerHTML = "O navegador guarda e manda sozinho. O JavaScript <b>não enxerga</b>."; $("bgL").textContent = ""; $("bgR").textContent = ""; };
+    $("bX").onclick = async e => {
+      e.stopPropagation();
+      const t = await jwtEncode({ id_usuario: 1, exp: Math.floor(Date.now() / 1000) + 3600 });
+      try { localStorage.setItem("meu_token", t); } catch (x) { }
+      let lido = t; try { lido = localStorage.getItem("meu_token") || t; localStorage.removeItem("meu_token"); } catch (x) { }
+      $("bgL").textContent = "🐞"; $("bgR").textContent = "🐞";
+      $("bL").innerHTML = `<span class="r">localStorage.getItem('meu_token')<br>→ ${esc(lido.slice(0, 28))}… 📤 enviado para hacker.com!</span><br>😱 O ladrão levou o seu dinheiro.`;
+      setTimeout(() => { $("bR").innerHTML = `<span class="g">document.cookie<br>→ "" (vazio!) 🧱</span><br>🛡️ O ladrão bateu na parede.`; confete(...centro($("bR"))); }, 700);
+    };
+    $("bZ").onclick = e => { e.stopPropagation(); zera(); };
+    Deck.on("bat", { entra: zera });
+  })();
+  (() => {
+    const on = [false, false, false], N = ["HttpOnly", "Secure", "SameSite=Lax"];
+    const bs = document.querySelectorAll("#esq .tgs button");
+    const pinta = () => {
+      bs.forEach((b, k) => b.classList.toggle("on", on[k]));
+      $("eH").textContent = "Set-Cookie: access_token=eyJhbGci…" + N.filter((_, k) => on[k]).map(x => "; " + x).join("");
+      on.forEach((v, k) => $("e" + k).textContent = v ? "🛡️ não" : "😱 sim");
+      if (on.every(Boolean)) confete(...centro($("eH")));
+    };
+    bs.forEach((b, k) => b.onclick = e => { e.stopPropagation(); on[k] = !on[k]; pinta(); });
+    Deck.on("esq", { entra() { on.fill(false); pinta(); } });
+  })();  digita("cod", "py", [["from flask import make_response\n\n", "make_response", "Para mandar um cookie, montamos a resposta com <code>make_response<\/code>."], ["@app.route('/login', methods=['POST'])\ndef login():\n    # ... o mesmo começo da aula 15 (email, senha e SELECT)\n\n    if usuario:\n        token = gerar_token(usuario[0])\n", "Igual à aula 15", "Até aqui não muda: confere no banco e gera o token."], ["        resp = make_response(jsonify({'message': 'Login realizado com sucesso!'}))\n", "A resposta", "Em vez de devolver o token no JSON…"], ["        resp.set_cookie(\n            'access_token',  # Nome do token\n            token,           # O valor (o dinheiro)\n            httponly=True,   # O COFRE (invisível ao JS)\n            secure=True,     # Só HTTPS\n            samesite='Lax'   # Proteção extra\n        )\n        return resp\n", "set_cookie", "…guardamos no <b>cofre<\/b>! O navegador obedece e manda o cookie sozinho nos próximos pedidos. 🔐"], ["    return jsonify({'error': 'Credenciais inválidas'}), 401\n\n", "Falha", "Igual à aula 15: <b>401<\/b>."]], "from flask import Flask, jsonify, request\nfrom main import app, con\nfrom models import listar_livros\n\n");
+  digita("cod2", "py", [["@app.route('/livros', methods=['POST'])\ndef criar_livro():\n    token = request.cookies.get('access_token')\n", "Ler o cookie", "A única troca: o token vem de <code>request.cookies<\/code>, não do cabeçalho Authorization. Sem <b>Bearer<\/b>!"], ["    if not token:\n        return jsonify({'error': 'Token de autenticação necessário'}), 401\n\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])\n    except jwt.ExpiredSignatureError:\n        return jsonify({'error': 'Token expirado'}), 401\n    except jwt.InvalidTokenError:\n        return jsonify({'error': 'Token inválido'}), 401\n    # ... o cadastro da aula 11\n\n", "O resto é igual", "Confere o token igualzinho à aula 15."], ["@app.route('/logout', methods=['POST'])\ndef logout():\n    resp = make_response(jsonify({'message': 'Logout realizado com sucesso!'}))\n    resp.delete_cookie('access_token')\n    return resp\n", "Sair", "O logout <b>esvazia o cofre<\/b>: <code>delete_cookie<\/code>. 🚪"]], "");
+
+  (() => {
+    const A = "# aula 14: CORS(app)\n# com cookie fica assim:\n\nCORS(app,\n     supports_credentials=True,\n     origins=['http://127.0.0.1:5500'])\n\n⚠️ com cookie NÃO pode usar *\n   (diga a origem exata!)", B = "fetch('http://127.0.0.1:5000/livros', {\n  method: 'POST',\n  credentials: 'include',  // leva o cookie\n  headers: {'Content-Type': 'application/json'},\n  body: JSON.stringify(livro)\n})\n\n🍪 o token vai sozinho,\n   o JavaScript nem toca nele";
+    const zera = () => { $("cA").textContent = "…"; $("cB").textContent = "…"; };
+    $("cGo").onclick = e => { e.stopPropagation(); $("cA").textContent = A; $("cB").textContent = B; [$("cA"), $("cB")].forEach((x, k) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: k * 250, fill: "backwards" })); confete(...centro($("cB"))); };
+    Deck.on("comp", { entra: zera });
+  })();  pmSeg("pm", "cookie");
+  digita("git", "py", [
+    ["# 1. Dentro da pasta do projeto\ncd biblioteca\ngit init\n\n", "Começar", "<code>git init</code> transforma a pasta num repositório Git."],
+    ["# 2. Separar e salvar uma versão\ngit add .\ngit commit -m \"Biblioteca: site + API + MVC\"\n\n", "Salvar a versão", "<code>add</code> escolhe os arquivos e <code>commit</code> salva uma \"foto\" do projeto."],
+    ["# 3. Ligar ao repositório criado no github.com\ngit branch -M main\ngit remote add origin https://github.com/SEU_USUARIO/biblioteca.git\n\n", "Ligar ao GitHub", "Crie o repositório no site do GitHub e copie o endereço dele."],
+    ["# 4. Enviar!\ngit push -u origin main\n", "Enviar", "Pronto: seu projeto está no GitHub para mostrar no portfólio! 🚀"]
+  ]);
+
+  // ===== projeto =====
+  (() => {
+    const cs = document.querySelectorAll("#projeto .chk");
+    const conta = () => {
+      const n = document.querySelectorAll("#projeto .chk.on").length;
+      $("pN").textContent = n + "/6"; $("pB").style.width = (n / 6 * 100) + "%";
+      $("pM").textContent = n === 6 ? "🎓 Projeto completo! Parabéns!" : n >= 3 ? "Quase lá! 💪" : "Clique em cada item que você já fez.";
+      if (n === 6) confete(...centro($("pN")));
+    };
+    cs.forEach(c => { c.querySelector(".cx").textContent = ""; c.onclick = e => { e.stopPropagation(); c.classList.toggle("on"); c.querySelector(".cx").textContent = c.classList.contains("on") ? "✓" : ""; conta(); }; });
+    Deck.on("projeto", { entra() { cs.forEach(c => { c.classList.remove("on"); c.querySelector(".cx").textContent = ""; }); conta(); } });
+  })();
+
+
+  quizFinal([["Onde um script de XSS consegue roubar o token?", ["no cookie HttpOnly", "no localStorage", "na SECRET_KEY", "no banco"], 1], ["O que a flag HttpOnly faz?", ["deixa o cookie mais rápido", "esconde o cookie do JavaScript", "apaga o cookie", "troca o token"], 1], ["A flag Secure faz o cookie…", ["só viajar por HTTPS", "durar para sempre", "ir para qualquer site", "virar JSON"], 0], ["Com cookie, como a rota pega o token?", ["request.get_json()", "request.cookies.get('access_token')", "request.form", "localStorage.getItem"], 1], ["Qual função cria o cookie na resposta?", ["resp.set_cookie", "jsonify", "jwt.decode", "delete_cookie"], 0]], "Perfeito! Seu token está no cofre 🏆");
+</script>
+</body>
+</html>
