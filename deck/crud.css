@@ -1,5 +1,5 @@
 /* ===== Aulas CRUD (05–08): editor que digita + site simulado ===== */
-.dg .ed { left:96px; top:250px; width:1010px; height:600px; background:#1E1F22; border-radius:20px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
+.dg .ed { left:96px; top:250px; width:1010px; height:580px; background:#1E1F22; border-radius:20px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
 .dg .aba { flex:none; display:flex; align-items:center; gap:10px; padding:12px 20px; background:#2B2D31; color:#C9CCC5; font:700 18px var(--mono) }
 .dg .aba i { width:12px; height:12px; border-radius:50%; background:#FF5F57; display:inline-block; box-shadow:20px 0 0 #FEBC2E, 40px 0 0 #28C840; margin-right:50px }
 .dg .src { flex:1; margin:0; padding:18px 24px; overflow:auto; scroll-behavior:smooth; color:#E8E8E8; font:500 19px/1.55 var(--mono); white-space:pre }

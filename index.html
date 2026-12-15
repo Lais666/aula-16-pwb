@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 16 — Cookies HttpOnly + projeto final | Programação Web Back-end</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
-<link rel="stylesheet" href="deck/comum.css?v=1">
-<link rel="stylesheet" href="deck/crud.css?v=1">
-<link rel="stylesheet" href="deck/api.css?v=1">
+<link rel="stylesheet" href="deck/comum.css?v=2">
+<link rel="stylesheet" href="deck/crud.css?v=2">
+<link rel="stylesheet" href="deck/api.css?v=2">
 <link rel="stylesheet" href="deck/seg.css?v=1">
 <style>
   #fluxo .nos { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(var(--n),1fr); gap:14px }
@@ -24,8 +24,9 @@
   .fb { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:24px; box-sizing:border-box }
   .fb h3 { font:400 40px/1 var(--tit); margin:0 0 8px; color:var(--c) } .fb p { font:500 22px/1.4 var(--txt); margin:0 0 12px }
   .fb pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:14px; padding:16px; font:600 17px/1.5 var(--mono); white-space:pre-wrap; min-height:300px }
-  #comp .bt { left:96px; top:790px }
-  #pratica .passos { left:96px; top:280px; width:840px; display:grid; gap:12px }
+  #comp .bt { left:96px; top:735px }
+  #pratica .passos { left:96px; top:270px; width:840px; display:grid; gap:10px }
+  #pratica .passos .item span { font-size:20px; line-height:1.35 }
   #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
   #pratica .foto { left:980px; top:280px; width:524px; height:393px }
   /* JSON vivo */
@@ -172,11 +173,11 @@ resp.set_cookie('access_token', token,
   <section class="slide" id="pratica" data-nome="Mão na massa">
     <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
     <div class="passos">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>Login</b><span>No <code>POST /login</code>, troque o <code>return jsonify({'token': …})</code> por <code>make_response</code> + <code>set_cookie</code>.</span></div></div>
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>Login</b><span>No <code>POST /login</code>, use <code>make_response</code> + <code>set_cookie</code>.</span></div></div>
       <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Rota</b><span>No <code>POST /livros</code>, leia <code>request.cookies.get('access_token')</code>.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Postman</b><span>Faça o login e abra a aba <b>Cookies</b>: o <code>access_token</code> está lá com <b>HttpOnly</b>?</span></div></div>
+      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Postman</b><span>Faça login e abra a aba <b>Cookies</b>: o <code>access_token</code> tem HttpOnly?</span></div></div>
       <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Logout</b><span>Crie o <code>POST /logout</code> com <code>delete_cookie</code>. Depois dele, o POST dá <b>401</b>?</span></div></div>
-      <div class="item" data-s="5"><div class="bola" style="background:#E3F5EA">⭐</div><div><b>Desafio</b><span>No front (aula 14), faça o login com <code>credentials: 'include'</code> e ajuste o CORS.</span></div></div>
+      <div class="item" data-s="5"><div class="bola" style="background:#E3F5EA">⭐</div><div><b>Desafio</b><span>No front da aula 14, use <code>credentials: 'include'</code> e ajuste o CORS.</span></div></div>
     </div>
     <figure class="foto zoom" style="margin:0;--d:200"><img src="img/extra.jpg" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
   </section>

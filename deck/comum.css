@@ -34,7 +34,7 @@
 .confete { position:fixed; width:12px; height:18px; z-index:999; pointer-events:none; }
 .quizslide .qtag { left:96px; top:110px }
 .quizslide .qpergunta { left:96px; top:150px; width:1400px }
-.quizslide .quiz { left:96px; top:390px; width:860px }
+.quizslide .quiz { left:96px; top:370px; width:860px }
 .quizslide .explica { left:1010px; top:390px; width:494px }
 
 #capa .bg-img { animation: kb 18s ease-in-out infinite alternate; }
@@ -54,7 +54,7 @@
 #final .barra-prog i { display:block; height:100%; width:0; background:var(--acento); transition:width .6s var(--ease) }
 #final .qpergunta { left:96px; top:200px; width:1408px; font-size:62px }
 #final .quiz { left:96px; top:420px; width:1408px; grid-template-columns:1fr 1fr }
-#final .rodape { left:96px; top:800px; width:1408px; display:flex; justify-content:space-between; align-items:center }
+#final .rodape { left:96px; top:770px; width:1408px; display:flex; justify-content:space-between; align-items:center }
 #final .pts { font:400 48px var(--tit); }
 #final .pts b { color:var(--acento) }
 #final .resultado { left:96px; top:260px; width:1408px; text-align:center; display:none }
