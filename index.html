@@ -78,6 +78,9 @@
   #projeto .placar { left:1100px; top:270px; width:404px; background:var(--tinta); color:#fff; border-radius:22px; padding:28px; box-sizing:border-box; text-align:center }
   #projeto .placar b { display:block; font:400 120px/1 var(--tit); color:#FFC978 } #projeto .placar .bar { height:14px; background:#444; border-radius:7px; margin:16px 0; overflow:hidden } #projeto .placar .bar i { display:block; height:100%; width:0; background:#9FE3A8; transition:width .4s }
 </style>
+<!-- VIVO:css -->
+<link rel="stylesheet" href="deck/lab.css?v=3">
+<!-- /VIVO:css -->
 </head>
 <body data-titulo="Programação Web Back-end · Aula 16" data-tema="papel">
 <div id="stage">
@@ -144,6 +147,11 @@ resp.set_cookie('access_token', token,
     <h1 class="mega"><span class="en">LocalStorage =</span> <span class="en destaque" style="--d:200">mesa</span><br><span class="en" style="--d:400">HttpOnly =</span> <span class="en destaque" style="--d:600">cofre</span></h1>
     <p class="sub en" style="--d:700">Risco de XSS: <b>alto</b> na mesa, <b>baixo</b> no cofre. Proteja seus usuários! 🛡️</p>
   </section>
+<!-- VIVO:lab -->
+  <section class="slide" id="lab" data-nome="Laboratório">
+    <header class="cab"><span class="cod">// laboratório · linha a linha</span><h2 class="tit enx">Veja o cookie trabalhando</h2></header>
+  </section>
+<!-- /VIVO:lab -->
   <section class="slide" id="pm" data-nome="Postman com cookie">
     <header class="cab"><span class="cod">// 11 · testando o cofre</span><h2 class="tit enx">Login com cookie HttpOnly</h2></header>
   </section>
@@ -153,13 +161,23 @@ resp.set_cookie('access_token', token,
     <div class="quiz en" style="--d:250" data-certa="1" data-explica="#quiz2E"><button class="op"><span class="l">A</span>O cookie HttpOnly</button><button class="op"><span class="l">B</span>O token no localStorage</button><button class="op"><span class="l">C</span>A SECRET_KEY da API</button></div>
     <div class="explica" id="quiz2E">Isso! O localStorage é a <b>mesa da sala</b>. O cookie HttpOnly fica no <b>cofre</b>. 🔐</div>
   </section>
+<!-- VIVO:erros -->
+  <section class="slide" id="erros" data-nome="Erro de propósito">
+    <header class="cab"><span class="cod">// erro de propósito</span><h2 class="tit enx">E se eu errar?</h2></header>
+  </section>
+<!-- /VIVO:erros -->
+<!-- VIVO:compl -->
+  <section class="slide" id="compl" data-nome="Complete o código">
+    <header class="cab"><span class="cod">// desafio · complete o código</span><h2 class="tit enx">Monte a rota sem olhar!</h2></header>
+  </section>
+<!-- /VIVO:compl -->
   <section class="slide" id="projeto" data-nome="Projeto final">
     <header class="cab"><span class="cod">// projeto final</span><h2 class="tit enx">Checklist da sua biblioteca</h2></header>
     <div class="lista2" data-sem-clique>
       <div class="chk"><div class="cx"></div><div>Banco Firebird com a tabela LIVROS<small>ID_LIVRO, TITULO, AUTOR, ANO_PUBLICACAO (aula 5)</small></div></div>
       <div class="chk"><div class="cx"></div><div>Site: listar, cadastrar, editar e excluir<small>templates + styles.css + flash (aulas 5 a 8)</small></div></div>
       <div class="chk"><div class="cx"></div><div>API: GET, POST, PUT e DELETE em JSON<small>só jsonify, com 200 / 201 / 400 / 404 (aulas 9 a 16)</small></div></div>
-      <div class="chk"><div class="cx"></div><div>Organizado em MVC<small>config.py · main.py · models.py · view.py (aula 10)</small></div></div>
+      <div class="chk"><div class="cx"></div><div>Organizado em MVC<small>config.py · main.py · models.py · view.py (aula 9)</small></div></div>
       <div class="chk"><div class="cx"></div><div>Testado no Postman<small>uma coleção "Biblioteca" com os 4 pedidos</small></div></div>
       <div class="chk"><div class="cx"></div><div>Publicado no GitHub<small>git init · add · commit · push</small></div></div>
     </div>
@@ -261,5 +279,13 @@ resp.set_cookie('access_token', token,
 
   quizFinal([["Onde um script de XSS consegue roubar o token?", ["no cookie HttpOnly", "no localStorage", "na SECRET_KEY", "no banco"], 1], ["O que a flag HttpOnly faz?", ["deixa o cookie mais rápido", "esconde o cookie do JavaScript", "apaga o cookie", "troca o token"], 1], ["A flag Secure faz o cookie…", ["só viajar por HTTPS", "durar para sempre", "ir para qualquer site", "virar JSON"], 0], ["Com cookie, como a rota pega o token?", ["request.get_json()", "request.cookies.get('access_token')", "request.form", "localStorage.getItem"], 1], ["Qual função cria o cookie na resposta?", ["resp.set_cookie", "jsonify", "jwt.decode", "delete_cookie"], 0]], "Perfeito! Seu token está no cofre 🏆");
 </script>
+<!-- VIVO:js -->
+<script src="deck/lab.js?v=4"></script>
+<script>
+depura("lab", "@app.route('/livros', methods=['POST'])\ndef criar_livro():\n    token = request.cookies.get('access_token')\n    if not token:\n        return jsonify({'error': 'Token de autenticação necessário'}), 401\n\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=['HS256'])\n    except jwt.ExpiredSignatureError:\n        return jsonify({'error': 'Token expirado'}), 401\n    except jwt.InvalidTokenError:\n        return jsonify({'error': 'Token inválido'}), 401\n    # ... o cadastro da aula 11\n\n@app.route('/logout', methods=['POST'])\ndef logout():\n    resp = make_response(jsonify({'message': 'Logout realizado com sucesso!'}))\n    resp.delete_cookie('access_token')\n    return resp", [{"nome": "✅ logado (com cookie)", "pedido": "POST /livros   Cookie: access_token=eyJ…  (o navegador mandou sozinho)", "passos": [{"l": 1, "t": "O site fez <code>fetch(..., {credentials: 'include'})<\/code>. Repare: <b>ninguém<\/b> escreveu o token no código. O navegador anexou o cookie <b>sozinho<\/b>. 🍪"}, {"l": 3, "t": "Agora o token vem do <b>cookie<\/b>, não do cabeçalho Authorization.", "v": {"token": "eyJhbGciOiJIUzI1NiJ9.eyJpZF91c3VhcmlvIjoxfQ.Xk3…"}}, {"l": 4, "t": "Tem token: segue."}, {"l": 8, "t": "Mesma conferência da aula 15: assinatura + validade. Tudo certo!", "v": {"payload": "{'id_usuario': 1, 'exp': …}"}}, {"l": 13, "t": "Daqui pra baixo, o cadastro da aula 11. 🎉", "sql": "INSERT INTO livros (TITULO, AUTOR, ANO_PUBLICACAO) VALUES ('Duna', 'Frank Herbert', 1965)", "db": {"op": "ins", "l": {"titulo": "Duna", "autor": "Frank Herbert", "ano_publicacao": 1965}}, "fim": {"st": "201 CREATED", "json": {"message": "Livro cadastrado com sucesso!"}}}]}, {"nome": "🚪 fazer logout", "pedido": "POST /logout", "passos": [{"l": 15, "t": "O usuário clicou em <b>Sair<\/b>."}, {"l": 17, "t": "Monta a resposta com a mensagem…", "v": {"resp": "200 + mensagem"}}, {"l": 18, "t": "…e manda o navegador <b>apagar<\/b> o cookie. O JavaScript não conseguiria (HttpOnly!), então quem apaga é o servidor.", "v": {"Set-Cookie": "access_token=; Expires=Thu, 01 Jan 1970"}}, {"l": 19, "t": "Pronto: o navegador jogou o cookie fora. 🗑️", "fim": {"st": "200 OK", "json": {"message": "Logout realizado com sucesso!"}}}]}, {"nome": "⛔ depois do logout", "pedido": "POST /livros   (sem cookie: foi apagado no logout)", "passos": [{"l": 1, "t": "Tentou cadastrar de novo depois de sair."}, {"l": 3, "t": "Procura o cookie… não tem mais!", "v": {"token": "None"}}, {"l": 4, "t": "<code>not None<\/code> → verdadeiro."}, {"l": 5, "t": "Barrado. Para cadastrar, faça login de novo.", "fim": {"st": "401 UNAUTHORIZED", "json": {"error": "Token de autenticação necessário"}}}]}]);
+erros("erros", [["httponly=False", "resp.set_cookie('access_token', token,\n    httponly=False,   ⟵\n    secure=True, samesite='Lax')", "<span class='y'>Console › document.cookie<\/span>\n\"access_token=eyJhbGciOiJIUzI1NiJ9…\"  😱 um XSS rouba isso!", "Sem <b>HttpOnly<\/b>, o JavaScript (e um ataque XSS) consegue ler o token. HttpOnly = cofre."], ["front sem credentials: 'include'", "fetch('http://127.0.0.1:5000/livros', {\n  method: 'POST',\n  // credentials: 'include'   ⟵\n})", "401  {\"error\": \"Token de autenticação necessário\"}", "Para outra origem, o navegador <b>só manda o cookie<\/b> se o fetch pedir: <code>credentials: 'include'<\/code>."], ["CORS sem supports_credentials", "CORS(app)   ⟵   # faltou supports_credentials=True", "Navegador: blocked by CORS policy: The value of the 'Access-Control-Allow-Credentials' header … must be 'true'", "Com cookie entre origens, o CORS precisa de <code>supports_credentials=True<\/code> e da origem exata."], ["ler do cabeçalho em vez do cookie", "token = request.headers.get('Authorization')   ⟵", "401  {\"error\": \"Token de autenticação necessário\"}  ← sempre!", "Agora o token mora no <b>cookie<\/b>: <code>request.cookies.get('access_token')<\/code>."]]);
+completa("compl", "# login\nresp = make_response(jsonify({'message': 'Login realizado com sucesso!'}))\nresp.⟦0⟧(\n    'access_token',\n    token,\n    httponly=⟦1⟧,\n    secure=True,\n    samesite='Lax'\n)\n\n# rota protegida\ntoken = request.⟦2⟧.get('access_token')\n\n# logout\nresp.⟦3⟧('access_token')\n", [[["delete_cookie", "cookies", "set_cookie"], 2], [["'sim'", "True", "False"], 1], [["cookies", "headers", "form"], 0], [["set_cookie", "remove", "delete_cookie"], 2]]);
+</script>
+<!-- /VIVO:js -->
 </body>
 </html>

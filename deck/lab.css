@@ -1,0 +1,44 @@
+/* ===== Laboratório ===== */
+.dp-cen { position:absolute; left:96px; top:252px; display:flex; gap:10px }
+.dp-cen .btn { font-size:18px; padding:8px 14px }
+.dp { position:absolute; left:96px; top:310px; width:1408px; display:grid; grid-template-columns:760px 1fr; gap:20px }
+.dp-cod { background:#1E1F22; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; height:465px }
+.dp-ped { background:#2B2C30; color:#FFC978; font:700 16px var(--mono); padding:9px 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.dp-lin { overflow:auto; padding:8px 0; flex:1; font:600 15px/1.5 var(--mono); color:#E8E8E8 }
+.dp-l { display:flex; white-space:pre; padding:0 12px; border-left:5px solid transparent; transition:background .2s }
+.dp-l i { width:30px; color:#666; font-style:normal; flex:none }
+.dp-l.on { background:#3A3420; border-left-color:#FFC978 }
+.dp-dir { display:flex; flex-direction:column; gap:12px; height:465px; min-width:0 }
+.dp-box { background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:10px 14px }
+.dp-box > b { font:800 14px var(--mono); color:var(--tinta2); text-transform:uppercase }
+.dp-var { font:600 16px/1.5 var(--mono); margin-top:4px; max-height:96px; overflow:auto; word-break:break-all } .dp-var span { color:#128A4A } .dp-var small { color:var(--tinta2) }
+.dp-tab { width:100%; border-collapse:collapse; font:600 14px var(--mono); margin-top:4px }
+.dp-tab th { text-align:left; color:var(--tinta2); font-size:12px; border-bottom:2px solid var(--linha) } .dp-tab td { padding:2px 4px; border-bottom:1px solid #eee; white-space:nowrap; overflow:hidden; max-width:200px; text-overflow:ellipsis }
+.dp-tab tr.mx td { background:#FFF1DC; color:#C26A00 }
+.dp-sql { font:700 13px var(--mono); color:#2F6FB5; margin-top:6px; word-break:break-all }
+.dp-exp { background:var(--tinta); color:#fff; border-radius:16px; padding:14px 18px; font:500 20px/1.45 var(--txt); flex:1; overflow:auto; min-height:0 }
+.dp-exp b { color:#FFC978 } .dp-exp code { font:700 17px var(--mono); color:#9FE3A8 }
+.dp-fim { margin-top:8px; font:800 20px var(--mono) } .dp-fim.s2 { color:#7EE2A0 } .dp-fim.s4 { color:#FF8A8F }
+.dp-fim pre { margin:4px 0 0; font:600 14px/1.4 var(--mono); color:#E8E8E8; white-space:pre-wrap }
+.dp-nav { position:absolute; left:96px; top:790px; display:flex; gap:12px; align-items:center }
+.dp-nav .btn { padding:8px 18px } .dp-n { font:700 18px var(--mono); color:var(--tinta2) }
+.er-l { position:absolute; left:96px; top:270px; width:430px; display:grid; gap:12px }
+.er-l .btn { text-align:left; font-size:20px; padding:14px 18px }
+.er-r { position:absolute; left:560px; top:270px; width:944px; display:grid; gap:14px }
+.er-c, .er-o { margin:0; border-radius:16px; padding:16px 20px; font:600 18px/1.5 var(--mono); white-space:pre-wrap; min-height:80px }
+.er-c { background:#1E1F22; color:#E8E8E8 } .er-c .ruim { background:#5A1E22; display:inline-block; border-radius:4px }
+.er-o { background:#2B1416; color:#FFB3B6; border-left:6px solid #FF5F57 } .er-o:empty { display:none }
+.er-o .g { color:#9FE3A8 } .er-o .y { color:#FFC978 }
+.er-li { font:600 25px/1.4 var(--txt) }
+.cp-w { position:absolute; left:96px; top:255px; width:1408px; display:flex; flex-direction:column; gap:14px }
+.cp-c { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:18px; padding:18px 26px; box-sizing:border-box; font:600 17px/1.55 var(--mono); white-space:pre-wrap }
+.cp-g { all:unset; cursor:pointer; background:#3A3B40; color:#FFC978; border-radius:6px; padding:0 8px; border:2px dashed #777 }
+.cp-g.f { border-color:#FFC978; border-style:solid } .cp-g.ok { background:#1E4A2E; color:#9FE3A8; border-color:#7EE2A0 } .cp-g.x { background:#5A1E22; color:#FFB3B6; border-color:#FF5F57 }
+.cp-lin { display:flex; justify-content:space-between; align-items:center; gap:16px }
+.cp-op { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.cp-op small { font:700 18px var(--mono); color:var(--tinta2) } .cp-op .btn { font:700 18px var(--mono); padding:8px 14px }
+.cp-b { display:flex; gap:12px; align-items:center; flex:none }
+.cp-b .btn { padding:10px 18px; font-size:20px }
+.cp-m { font:700 22px var(--txt); min-height:30px }
+.dp-fim.s3 { color:#FFC978 }
+.dp-pg { margin-top:6px; font:500 17px/1.4 var(--txt); color:#E8E8E8 } .dp-pg .ok { color:#7EE2A0 } .dp-pg .er { color:#FF8A8F }
